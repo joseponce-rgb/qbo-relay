@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>QBO Auth Relay</title>
+  <style>
+    body { font-family: sans-serif; display: flex; align-items: center;
+           justify-content: center; height: 100vh; margin: 0; background: #f0f4f8; }
+    .box { text-align: center; color: #1e40af; }
+    .spinner {
+      width: 32px; height: 32px; border: 3px solid #bfdbfe;
+      border-top-color: #2563eb; border-radius: 50%;
+      animation: spin .7s linear infinite; margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner"></div>
+    <p>Conectando con QuickBooks…</p>
+  </div>
+  <script>
+    // Recibe el callback de Intuit y reenvía a Flask en localhost
+    const params = window.location.search;
+    window.location.replace("http://localhost:5000/callback" + params);
+  </script>
+</body>
+</html>
